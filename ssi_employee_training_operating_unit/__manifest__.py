@@ -4,7 +4,7 @@
 # pylint: disable=locally-disabled, manifest-required-author
 {
     "name": "Employee Training + Operating Unit",
-    "version": "14.0.1.0.1",
+    "version": "14.0.1.0.2",
     "category": "Human Resource",
     "summary": "Record employee trainings per operating unit",
     "website": "https://simetri-sinergi.id",
