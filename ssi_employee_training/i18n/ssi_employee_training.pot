@@ -1,0 +1,1415 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_employee_training
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_question.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change employee training question\n"
+"Database ID: %s\n"
+"Problem: Training already has answers\n"
+"Solution: Questions can not be added, changed or removed after answers exist\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Open employee training test\n"
+"Database ID: %s\n"
+"Problem: Test can only be open while training is open and has questions\n"
+"Solution: Open the training and add questions before opening a test\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Open employee training test\n"
+"Database ID: %s\n"
+"Problem: Training has no question\n"
+"Solution: Add questions to the training before opening a test\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Open employee training test\n"
+"Database ID: %s\n"
+"Problem: Training is not in open state\n"
+"Solution: Open the training before opening a test\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training\n"
+"Database ID: %s\n"
+"Problem: Valid until date is earlier than the end date\n"
+"Solution: Set valid until date on or after the end date, or empty it\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_answer.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training answer\n"
+"Database ID: %s\n"
+"Problem: Question is already answered for this test\n"
+"Solution: Change the existing answer instead of adding another one\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training answer\n"
+"Database ID: %s\n"
+"Problem: Question or option is not valid for this training\n"
+"Solution: Choose one of the options shown on the test page\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_answer.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training answer\n"
+"Database ID: %s\n"
+"Problem: Test is closed or already submitted\n"
+"Solution: Answers can only change while the test is open and not submitted\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training participant\n"
+"Database ID: %s\n"
+"Problem: Employee already attends this training\n"
+"Solution: Remove the duplicate participant\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_question.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training question\n"
+"Database ID: %s\n"
+"Problem: Correct answer is E but option E is empty\n"
+"Solution: Fill in option E or choose another correct answer\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take employee training test\n"
+"Database ID: %s\n"
+"Problem: Only the participant can take the test\n"
+"Solution: Log in as the user of the participant employee\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take employee training test\n"
+"Database ID: %s\n"
+"Problem: Test is already submitted\n"
+"Solution: A test can only be submitted once\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take employee training test\n"
+"Database ID: %s\n"
+"Problem: Test is closed\n"
+"Solution: Ask the training administrator to open the test\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take employee training test\n"
+"Database ID: %s\n"
+"Problem: Test type is unknown\n"
+"Solution: Use pre or post as the test type\n"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__name
+msgid "# Document"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_needaction
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__active
+msgid "Active"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__active_approval_ids
+msgid "Active Approvals"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__active_approver_partner_ids
+msgid "Active Partners"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__active_approver_user_ids
+msgid "Active Users"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_state
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:res.groups,name:ssi_employee_training.employee_training_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__answer
+msgid "Answer"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__answer_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Answers"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__answer_ids
+msgid "Answers of the participant to the pre-test and post-test."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__approval_template_id
+msgid "Approval Configuration"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__approval_template_id
+msgid "Approval Template"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__approval_ids
+msgid "Approvals"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__approved
+msgid "Approved"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__approve_ok
+msgid "Can Approve"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__cancel_ok
+msgid "Can Cancel"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__confirm_ok
+msgid "Can Confirm"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__done_ok
+msgid "Can Finished"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__reject_ok
+msgid "Can Reject"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__restart_ok
+msgid "Can Restart"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__open_ok
+msgid "Can Start"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__terminate_ok
+msgid "Can Terminate"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__cancel_reason_id
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__certificate
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Certificate"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__certificate_name
+msgid "Certificate File Name"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__certificate
+msgid "Certificate file given to the participant."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_submitted
+msgid "Checked once the participant submitted the post-test."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_submitted
+msgid "Checked once the participant submitted the pre-test."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__is_correct
+msgid ""
+"Checked when the answer equals the correct answer of the question. Only "
+"users in the training viewer group can read it."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__post_test_open
+msgid ""
+"Checked while participants are allowed to take the post-test. It can only be"
+" checked while the training is open and has questions."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__pre_test_open
+msgid ""
+"Checked while participants are allowed to take the pre-test. It can only be "
+"checked while the training is open and has questions."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_open
+msgid "Checked while the training post-test accepts answers."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_open
+msgid "Checked while the training pre-test accepts answers."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Close Post-Test"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Close Pre-Test"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:employee_training_type,name:ssi_employee_training.employee_training_type_coaching
+msgid "Coaching"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__code
+msgid "Code"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__company_id
+#: model:res.groups,name:ssi_employee_training.employee_training_company_group
+msgid "Company"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__company_partner_id
+msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:res.groups,name:ssi_employee_training.employee_training_company_child_group
+msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__correct_answer
+msgid "Correct Answer"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__create_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__create_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__create_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__create_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__date_end
+msgid "Date End"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__date_start
+msgid "Date Start"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:employee_training_type,name:ssi_employee_training.employee_training_type_development
+msgid "Development"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__display_name
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__display_name
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__display_name
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__display_name
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_search
+msgid "Employee"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training
+#: model:ir.module.category,name:ssi_employee_training.employee_training_data_ownership_module_category
+#: model:ir.module.category,name:ssi_employee_training.employee_training_workflow_module_category
+msgid "Employee Training"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training_answer
+msgid "Employee Training Answer"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training_participant
+msgid "Employee Training Participant"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training_question
+msgid "Employee Training Question"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training_type
+#: model:res.groups,name:ssi_employee_training.employee_training_type_configurator
+msgid "Employee Training Type"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.actions.act_window,name:ssi_employee_training.employee_training_type_action
+msgid "Employee Training Types"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.actions.act_window,name:ssi_employee_training.employee_training_action
+msgid "Employee Trainings"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__employee_id
+msgid "Employee that attends the training."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__participant_ids
+msgid "Employees that attend the training."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__certificate_name
+msgid "File name of the certificate."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__material_name
+msgid "File name of the training material."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_channel_ids
+msgid "Followers (Channels)"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__activity_type_icon
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__activity_exception_icon
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_needaction
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_unread
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_needaction
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_unread
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_has_error
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__is_correct
+msgid "Is Correct"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_is_follower
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__correct_answer
+msgid ""
+"Key of the correct option. Only users in the training viewer group can read "
+"it. Option E can only be chosen when option E has a text."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training____last_update
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer____last_update
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant____last_update
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question____last_update
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__write_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__write_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__write_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__write_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__date_valid_until
+msgid ""
+"Last date the training result stays valid. Leave empty when the training "
+"result never expires. It can not be earlier than the end date."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__material
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Material"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__material_name
+msgid "Material File Name"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__material_url
+msgid "Material URL"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_has_error
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__question_ids
+msgid ""
+"Multiple choice questions shared by the pre-test and the post-test. "
+"Questions can not be changed once any answer exists."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.actions.act_window,name:ssi_employee_training.employee_training_participant_action
+#: model:ir.ui.menu,name:ssi_employee_training.employee_training_participant_menu
+msgid "My Tests"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__name
+msgid "Name"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__need_validation
+msgid "Need Validation"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_summary
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_type_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__next_approval_ids
+msgid "Next Approvals"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__note
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__note
+msgid "Note"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_needaction_counter
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_has_error_counter
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__participant_count
+msgid "Number of participants of the training."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__question_count
+msgid "Number of questions of the training."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_unread_counter
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Open Post-Test"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Open Pre-Test"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_a
+msgid "Option A"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_b
+msgid "Option B"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_c
+msgid "Option C"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_d
+msgid "Option D"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_e
+msgid "Option E"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__answer
+msgid "Option chosen by the participant."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__sequence
+msgid "Order of the question on the test page."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__organizer_id
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_search
+msgid "Organizer"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__participant_id
+msgid "Participant"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__participant_id
+msgid "Participant that gave the answer."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__participant_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Participants"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__participant_count
+msgid "Participants Count"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__organizer_id
+msgid "Partner that organizes the training."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__policy_template_id
+msgid "Policy Template"
+msgstr ""
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#: code:addons/ssi_employee_training/static/src/js/test_page.js:0
+#: model:ir.model.fields.selection,name:ssi_employee_training.selection__employee_training_answer__test_type__post
+#, python-format
+msgid "Post-Test"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_end_time
+msgid "Post-Test End Time"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__post_test_open
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_open
+msgid "Post-Test Open"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_score
+msgid "Post-Test Score"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_start_time
+msgid "Post-Test Start Time"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_submitted
+msgid "Post-Test Submitted"
+msgstr ""
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#: code:addons/ssi_employee_training/static/src/js/test_page.js:0
+#: model:ir.model.fields.selection,name:ssi_employee_training.selection__employee_training_answer__test_type__pre
+#, python-format
+msgid "Pre-Test"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_end_time
+msgid "Pre-Test End Time"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__pre_test_open
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_open
+msgid "Pre-Test Open"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_score
+msgid "Pre-Test Score"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_start_time
+msgid "Pre-Test Start Time"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_submitted
+msgid "Pre-Test Submitted"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__question_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__question
+msgid "Question"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__question_id
+msgid "Question that was answered."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__question_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Questions"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__question_count
+msgid "Questions Count"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_user_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__reviewer_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_score
+msgid ""
+"Score of the post-test, from 0 to 5. It stays 0 until the post-test is "
+"submitted."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_score
+msgid ""
+"Score of the pre-test, from 0 to 5. It stays 0 until the pre-test is "
+"submitted."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_search
+msgid "Start Date"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__state
+msgid "State"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__activity_state
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid "Submit"
+msgstr ""
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/static/src/js/test_page.js:0
+#, python-format
+msgid ""
+"Submit the test? You can not change your answers after submitting. "
+"Unanswered questions count as wrong."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Take Post-Test"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Take Pre-Test"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__terminate_reason_id
+msgid "Terminate Reason"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__terminate_ok
+msgid ""
+"Terminate policy\n"
+"\n"
+"* If active user can see and execute 'Terminate' button"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__test_type
+msgid "Test Type"
+msgstr ""
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid "Test submitted. Your score is"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__test_type
+msgid "Test that the answer belongs to."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_a
+msgid "Text of option A."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_b
+msgid "Text of option B."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_c
+msgid "Text of option C."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_d
+msgid "Text of option D."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_e
+msgid "Text of option E. Leave empty when the question has only four options."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__question
+msgid "Text of the question."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Time"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_start_time
+msgid "Time the participant first opened the post-test."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_start_time
+msgid "Time the participant first opened the pre-test."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_end_time
+msgid "Time the participant submitted the post-test."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_end_time
+msgid "Time the participant submitted the pre-test."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__training_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__training_id
+#: model:ir.ui.menu,name:ssi_employee_training.menu_employee_training_config
+#: model:ir.ui.menu,name:ssi_employee_training.menu_employee_training_root
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_search
+msgid "Training"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.ui.menu,name:ssi_employee_training.employee_training_type_menu
+msgid "Training Types"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__material
+msgid "Training material file shared with the participants."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__training_id
+msgid "Training that owns the question."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__training_id
+msgid "Training that the employee attends."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.ui.menu,name:ssi_employee_training.employee_training_menu
+msgid "Trainings"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__type_id
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_search
+msgid "Type"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__type_id
+msgid "Type of the training, for example development or coaching."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_unread
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__user_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__user_id
+#: model:res.groups,name:ssi_employee_training.employee_training_user_group
+msgid "User"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__user_id
+msgid "User of the employee. It decides who can take the tests."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__user_id
+msgid "User of the participant. It is the key of the access rule."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__date_valid_until
+msgid "Valid Until"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:res.groups,name:ssi_employee_training.employee_training_validator_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:res.groups,name:ssi_employee_training.employee_training_viewer_group
+msgid "Viewer"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__material_url
+msgid ""
+"Web address of the training material, when it is hosted somewhere else."
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__website_message_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__website_message_ids
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid ""
+"Your answers are saved as you choose them. Questions left\n"
+"                        unanswered:"
+msgstr ""
