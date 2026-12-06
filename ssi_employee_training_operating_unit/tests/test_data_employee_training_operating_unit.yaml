@@ -1,0 +1,355 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name:
+      "Employee Training OU - Document keeps its operating unit through the workflow"
+    steps:
+      - step: "Create partner of operating unit 1"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou1_partner"
+        values:
+          name: "ETROU DOC Partner 1"
+      - step: "Create operating unit 1"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou1"
+        values:
+          name: "ETROU DOC Unit 1"
+          code: "ETROUDOC1"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou1_partner.id"
+      - step: "Create partner of operating unit 2"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou2_partner"
+        values:
+          name: "ETROU DOC Partner 2"
+      - step: "Create operating unit 2"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou2"
+        values:
+          name: "ETROU DOC Unit 2"
+          code: "ETROUDOC2"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou2_partner.id"
+      - step: "Create training type"
+        action: "create"
+        model: "employee_training_type"
+        save_as: "type"
+        values:
+          name: "ETROU DOC Type"
+          code: "ETROU-DOC"
+      - step: "Create organizer partner"
+        action: "create"
+        model: "res.partner"
+        save_as: "organizer"
+        values:
+          name: "ETROU DOC Organizer"
+      - step: "Create trainee user"
+        action: "create"
+        model: "res.users"
+        save_as: "trainee_user"
+        values:
+          name: "ETROU DOC Trainee"
+          login: "etrou_doc_trainee@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: "Create trainee employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "trainee"
+        values:
+          name: "ETROU DOC Trainee"
+          user_id: "REC: trainee_user.id"
+      - step: "Create training of operating unit 2"
+        action: "create"
+        model: "employee_training"
+        save_as: "training"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: organizer.id"
+          operating_unit_id: "REC: ou2.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+      - step: "Create question"
+        action: "create"
+        model: "employee_training_question"
+        save_as: "question"
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: "Question 1"
+          option_a: "Option A"
+          option_b: "Option B"
+          option_c: "Option C"
+          option_d: "Option D"
+          correct_answer: "a"
+      - step: "Create participant"
+        action: "create"
+        model: "employee_training_participant"
+        save_as: "participant"
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: trainee.id"
+      - step: "Assert training is in operating unit 2 (draft)"
+        action: "assert"
+        target: "training"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou2"
+      - step: "Confirm training"
+        action: "call"
+        target: "training"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou2"
+      - step: "Approve training"
+        action: "call"
+        target: "training"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou2"
+
+  - name:
+      "Employee Training OU - Operating unit user only sees trainings of own operating
+      unit"
+    steps:
+      - step: "Create partner of operating unit 1"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou1_partner"
+        values:
+          name: "ETROU VIS Partner 1"
+      - step: "Create operating unit 1"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou1"
+        values:
+          name: "ETROU VIS Unit 1"
+          code: "ETROUVIS1"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou1_partner.id"
+      - step: "Create partner of operating unit 2"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou2_partner"
+        values:
+          name: "ETROU VIS Partner 2"
+      - step: "Create operating unit 2"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou2"
+        values:
+          name: "ETROU VIS Unit 2"
+          code: "ETROUVIS2"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou2_partner.id"
+      - step: "Create training type"
+        action: "create"
+        model: "employee_training_type"
+        save_as: "type"
+        values:
+          name: "ETROU VIS Type"
+          code: "ETROU-VIS"
+      - step: "Create organizer partner"
+        action: "create"
+        model: "res.partner"
+        save_as: "organizer"
+        values:
+          name: "ETROU VIS Organizer"
+      - step: "Create user user_a"
+        action: "create"
+        model: "res.users"
+        save_as: "user_a"
+        values:
+          name: "ETROU user_a"
+          login: "etrou_vis_user_a@example.com"
+          company_id: "REF: base.main_company"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_employee_training.employee_training_user_group"
+                - "REF: ssi_employee_training_operating_unit.employee_training_ou_group"
+          assigned_operating_unit_ids:
+            - - 6
+              - 0
+              - - "REC: ou1.id"
+          default_operating_unit_id: "REC: ou1.id"
+      - step: "Create training of operating unit 1"
+        action: "create"
+        model: "employee_training"
+        save_as: "t1"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: organizer.id"
+          operating_unit_id: "REC: ou1.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+      - step: "Create training of operating unit 2"
+        action: "create"
+        model: "employee_training"
+        save_as: "t2"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: organizer.id"
+          operating_unit_id: "REC: ou2.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+      - step: "Operating unit 1 user sees the training of operating unit 1"
+        action: "search"
+        model: "employee_training"
+        domain:
+          - ["id", "=", "EVAL: registry['t1'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL: env['employee_training'].with_user(registry['user_a']).search(
+              [('id', '=', registry['t1'].id)]).ids
+        save_as: "seen_t1"
+        expect_count: 1
+      - step: "Operating unit 1 user does not see the training of operating unit 2"
+        action: "search"
+        model: "employee_training"
+        domain:
+          - ["id", "=", "EVAL: registry['t2'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL: env['employee_training'].with_user(registry['user_a']).search(
+              [('id', '=', registry['t2'].id)]).ids
+        save_as: "seen_t2"
+        expect_count: 0
+
+  - name:
+      "Employee Training OU - Participant of another operating unit still sees own
+      training and participation"
+    steps:
+      - step: "Create partner of operating unit 1"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou1_partner"
+        values:
+          name: "ETROU PAR Partner 1"
+      - step: "Create operating unit 1"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou1"
+        values:
+          name: "ETROU PAR Unit 1"
+          code: "ETROUPAR1"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou1_partner.id"
+      - step: "Create partner of operating unit 2"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou2_partner"
+        values:
+          name: "ETROU PAR Partner 2"
+      - step: "Create operating unit 2"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou2"
+        values:
+          name: "ETROU PAR Unit 2"
+          code: "ETROUPAR2"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou2_partner.id"
+      - step: "Create training type"
+        action: "create"
+        model: "employee_training_type"
+        save_as: "type"
+        values:
+          name: "ETROU PAR Type"
+          code: "ETROU-PAR"
+      - step: "Create organizer partner"
+        action: "create"
+        model: "res.partner"
+        save_as: "organizer"
+        values:
+          name: "ETROU PAR Organizer"
+      - step: "Create participant user (no training group)"
+        action: "create"
+        model: "res.users"
+        save_as: "user_p"
+        values:
+          name: "ETROU PAR Participant"
+          login: "etrou_par_participant@example.com"
+          company_id: "REF: base.main_company"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: "Create participant employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_p"
+        values:
+          name: "ETROU PAR Participant"
+          user_id: "REC: user_p.id"
+      - step: "Create training of operating unit 2"
+        action: "create"
+        model: "employee_training"
+        save_as: "t2"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: organizer.id"
+          operating_unit_id: "REC: ou2.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+      - step: "Create participant line in the training of operating unit 2"
+        action: "create"
+        model: "employee_training_participant"
+        save_as: "participant_p"
+        values:
+          training_id: "REC: t2.id"
+          employee_id: "REC: employee_p.id"
+      - step: "Participant sees the training of operating unit 2 through participation"
+        action: "search"
+        model: "employee_training"
+        domain:
+          - ["id", "=", "EVAL: registry['t2'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL: env['employee_training'].with_user(registry['user_p']).search(
+              [('id', '=', registry['t2'].id)]).ids
+        save_as: "seen_t2"
+        expect_count: 1
+      - step: "Participant sees own participant line"
+        action: "search"
+        model: "employee_training_participant"
+        domain:
+          - ["id", "=", "EVAL: registry['participant_p'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL: env['employee_training_participant'].with_user(
+              registry['user_p']).search([('id', '=',
+              registry['participant_p'].id)]).ids
+        save_as: "seen_participant"
+        expect_count: 1
