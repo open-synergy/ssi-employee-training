@@ -1,0 +1,101 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: Employee Training Type - Create
+    steps:
+      - step: Create type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Type Create
+          code: TTT-C
+      - step: Type is created
+        action: assert
+        target: type
+        asserts:
+          id:
+            type: value
+            operator: is_truthy
+          name:
+            type: value
+            expected: Test Type Create
+          active:
+            type: value
+            expected: true
+  - name: Employee Training Type - Edit
+    steps:
+      - step: Create type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Type Edit
+          code: TTT-E
+      - step: Write new name
+        action: write
+        target: type
+        values:
+          name: Test Type Edited
+      - step: Name is updated
+        action: assert
+        target: type
+        asserts:
+          name:
+            type: value
+            expected: Test Type Edited
+  - name: Employee Training Type - Delete
+    steps:
+      - step: Create type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Type Delete
+          code: TTT-D
+      - step: Delete type
+        action: unlink
+        target: type
+      - step: Type is gone
+        action: search
+        model: employee_training_type
+        domain:
+          - - code
+            - "="
+            - TTT-D
+        save_as: found
+        expect_count: 0
+  - name: Employee Training Type - Deactivate
+    steps:
+      - step: Create type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Type Deactivate
+          code: TTT-X
+      - step: Deactivate
+        action: write
+        target: type
+        values:
+          active: false
+      - step: Type is inactive
+        action: assert
+        target: type
+        asserts:
+          active:
+            type: value
+            expected: false
+  - name: Employee Training Type - Initial data
+    steps:
+      - step: Get development type
+        action: ref
+        xml_id: ssi_employee_training.employee_training_type_development
+        save_as: dev
+      - step: Development type
+        action: assert
+        target: dev
+        asserts:
+          name:
+            type: value
+            expected: Development

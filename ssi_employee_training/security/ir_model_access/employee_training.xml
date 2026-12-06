@@ -1,0 +1,84 @@
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+    <record id="employee_training_all_access" model="ir.model.access">
+      <field name="name">employee_training - all</field>
+      <field name="model_id" ref="model_employee_training" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="employee_training_user_access" model="ir.model.access">
+      <field name="name">employee_training - user</field>
+      <field name="model_id" ref="model_employee_training" />
+      <field name="group_id" ref="employee_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="employee_training_participant_all_access" model="ir.model.access">
+      <field name="name">employee_training_participant - all</field>
+      <field name="model_id" ref="model_employee_training_participant" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="employee_training_participant_user_access" model="ir.model.access">
+      <field name="name">employee_training_participant - user</field>
+      <field name="model_id" ref="model_employee_training_participant" />
+      <field name="group_id" ref="employee_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="employee_training_question_all_access" model="ir.model.access">
+      <field name="name">employee_training_question - all</field>
+      <field name="model_id" ref="model_employee_training_question" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="employee_training_question_user_access" model="ir.model.access">
+      <field name="name">employee_training_question - user</field>
+      <field name="model_id" ref="model_employee_training_question" />
+      <field name="group_id" ref="employee_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="employee_training_answer_all_access" model="ir.model.access">
+      <field name="name">employee_training_answer - all</field>
+      <field name="model_id" ref="model_employee_training_answer" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="0" />
+      <field name="perm_create" eval="0" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="employee_training_answer_user_access" model="ir.model.access">
+      <field name="name">employee_training_answer - user</field>
+      <field name="model_id" ref="model_employee_training_answer" />
+      <field name="group_id" ref="employee_training_user_group" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="employee_training_answer_internal_access" model="ir.model.access">
+      <field name="name">employee_training_answer - internal user</field>
+      <field name="model_id" ref="model_employee_training_answer" />
+      <field name="group_id" ref="base.group_user" />
+      <field name="perm_read" eval="1" />
+      <field name="perm_write" eval="1" />
+      <field name="perm_create" eval="1" />
+      <field name="perm_unlink" eval="0" />
+    </record>
+  </data>
+</odoo>
