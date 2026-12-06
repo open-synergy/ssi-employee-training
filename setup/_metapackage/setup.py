@@ -9,6 +9,7 @@ setuptools.setup(
     version=version,
     install_requires=[
         'odoo14-addon-ssi_employee_training',
+        'odoo14-addon-ssi_employee_training_operating_unit',
     ],
     classifiers=[
         'Programming Language :: Python',
