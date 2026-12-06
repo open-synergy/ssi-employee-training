@@ -1,0 +1,1565 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_employee_training
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"Language: id\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_question.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change employee training question\n"
+"Database ID: %s\n"
+"Problem: Training already has answers\n"
+"Solution: Questions can not be added, changed or removed after answers "
+"exist\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah soal pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Pelatihan sudah memiliki jawaban\n"
+"Solusi: Soal tidak dapat ditambah, diubah, atau dihapus setelah ada jawaban\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Open employee training test\n"
+"Database ID: %s\n"
+"Problem: Test can only be open while training is open and has questions\n"
+"Solution: Open the training and add questions before opening a test\n"
+msgstr ""
+"\n"
+"Konteks: Membuka tes pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Tes hanya dapat dibuka selama pelatihan terbuka dan memiliki soal\n"
+"Solusi: Buka pelatihan dan tambahkan soal sebelum membuka tes\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Open employee training test\n"
+"Database ID: %s\n"
+"Problem: Training has no question\n"
+"Solution: Add questions to the training before opening a test\n"
+msgstr ""
+"\n"
+"Konteks: Membuka tes pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Pelatihan tidak memiliki soal\n"
+"Solusi: Tambahkan soal ke pelatihan sebelum membuka tes\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Open employee training test\n"
+"Database ID: %s\n"
+"Problem: Training is not in open state\n"
+"Solution: Open the training before opening a test\n"
+msgstr ""
+"\n"
+"Konteks: Membuka tes pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Pelatihan tidak berstatus terbuka\n"
+"Solusi: Buka pelatihan sebelum membuka tes\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training\n"
+"Database ID: %s\n"
+"Problem: Valid until date is earlier than the end date\n"
+"Solution: Set valid until date on or after the end date, or empty it\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Tanggal berlaku sampai lebih awal dari tanggal selesai\n"
+"Solusi: Atur tanggal berlaku sampai pada atau setelah tanggal selesai, atau kosongkan\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_answer.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training answer\n"
+"Database ID: %s\n"
+"Problem: Question is already answered for this test\n"
+"Solution: Change the existing answer instead of adding another one\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan jawaban pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Soal sudah dijawab pada tes ini\n"
+"Solusi: Ubah jawaban yang sudah ada, jangan menambah jawaban lain\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training answer\n"
+"Database ID: %s\n"
+"Problem: Question or option is not valid for this training\n"
+"Solution: Choose one of the options shown on the test page\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan jawaban pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Soal atau pilihan tidak valid untuk pelatihan ini\n"
+"Solusi: Pilih salah satu pilihan yang ditampilkan pada halaman tes\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_answer.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training answer\n"
+"Database ID: %s\n"
+"Problem: Test is closed or already submitted\n"
+"Solution: Answers can only change while the test is open and not submitted\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan jawaban pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Tes sudah ditutup atau sudah dikirim\n"
+"Solusi: Jawaban hanya dapat diubah selama tes terbuka dan belum dikirim\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training participant\n"
+"Database ID: %s\n"
+"Problem: Employee already attends this training\n"
+"Solution: Remove the duplicate participant\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan peserta pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Karyawan sudah mengikuti pelatihan ini\n"
+"Solusi: Hapus peserta yang duplikat\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_question.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save employee training question\n"
+"Database ID: %s\n"
+"Problem: Correct answer is E but option E is empty\n"
+"Solution: Fill in option E or choose another correct answer\n"
+msgstr ""
+"\n"
+"Konteks: Menyimpan soal pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Jawaban benar adalah E tetapi pilihan E kosong\n"
+"Solusi: Isi pilihan E atau pilih jawaban benar yang lain\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take employee training test\n"
+"Database ID: %s\n"
+"Problem: Only the participant can take the test\n"
+"Solution: Log in as the user of the participant employee\n"
+msgstr ""
+"\n"
+"Konteks: Mengerjakan tes pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Hanya peserta yang dapat mengerjakan tes\n"
+"Solusi: Masuk sebagai pengguna dari karyawan peserta\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take employee training test\n"
+"Database ID: %s\n"
+"Problem: Test is already submitted\n"
+"Solution: A test can only be submitted once\n"
+msgstr ""
+"\n"
+"Konteks: Mengerjakan tes pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Tes sudah dikirim\n"
+"Solusi: Tes hanya dapat dikirim satu kali\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take employee training test\n"
+"Database ID: %s\n"
+"Problem: Test is closed\n"
+"Solution: Ask the training administrator to open the test\n"
+msgstr ""
+"\n"
+"Konteks: Mengerjakan tes pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Tes sudah ditutup\n"
+"Solusi: Minta administrator pelatihan untuk membuka tes\n"
+
+#. module: ssi_employee_training
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take employee training test\n"
+"Database ID: %s\n"
+"Problem: Test type is unknown\n"
+"Solution: Use pre or post as the test type\n"
+msgstr ""
+"\n"
+"Konteks: Mengerjakan tes pelatihan karyawan\n"
+"ID Basis Data: %s\n"
+"Masalah: Jenis tes tidak dikenal\n"
+"Solusi: Gunakan pre atau post sebagai jenis tes\n"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_needaction
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_state
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_employee_training
+#: model:res.groups,name:ssi_employee_training.employee_training_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__answer
+msgid "Answer"
+msgstr "Jawaban"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__answer_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Answers"
+msgstr "Jawaban"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__answer_ids
+msgid "Answers of the participant to the pre-test and post-test."
+msgstr "Jawaban peserta pada pre-test dan post-test."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Mengisi Nomor Dokumen Manual"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__open_ok
+msgid "Can Start"
+msgstr "Dapat Memulai"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__terminate_ok
+msgid "Can Terminate"
+msgstr "Dapat Menghentikan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan pembatalan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__certificate
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Certificate"
+msgstr "Sertifikat"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__certificate_name
+msgid "Certificate File Name"
+msgstr "Nama Berkas Sertifikat"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__certificate
+msgid "Certificate file given to the participant."
+msgstr "Berkas sertifikat yang diberikan kepada peserta."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_submitted
+msgid "Checked once the participant submitted the post-test."
+msgstr "Dicentang setelah peserta mengirim post-test."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_submitted
+msgid "Checked once the participant submitted the pre-test."
+msgstr "Dicentang setelah peserta mengirim pre-test."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__is_correct
+msgid ""
+"Checked when the answer equals the correct answer of the question. Only "
+"users in the training viewer group can read it."
+msgstr "Dicentang bila jawaban sama dengan jawaban benar dari soal. Hanya pengguna dalam grup penampil pelatihan yang dapat membacanya."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__post_test_open
+msgid ""
+"Checked while participants are allowed to take the post-test. It can only be "
+"checked while the training is open and has questions."
+msgstr "Dicentang selama peserta diizinkan mengerjakan post-test. Hanya dapat dicentang selama pelatihan terbuka dan memiliki soal."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__pre_test_open
+msgid ""
+"Checked while participants are allowed to take the pre-test. It can only be "
+"checked while the training is open and has questions."
+msgstr "Dicentang selama peserta diizinkan mengerjakan pre-test. Hanya dapat dicentang selama pelatihan terbuka dan memiliki soal."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_open
+msgid "Checked while the training post-test accepts answers."
+msgstr "Dicentang selama post-test pelatihan menerima jawaban."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_open
+msgid "Checked while the training pre-test accepts answers."
+msgstr "Dicentang selama pre-test pelatihan menerima jawaban."
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Close Post-Test"
+msgstr "Tutup Post-Test"
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Close Pre-Test"
+msgstr "Tutup Pre-Test"
+
+#. module: ssi_employee_training
+#: model:employee_training_type,name:ssi_employee_training.employee_training_type_coaching
+msgid "Coaching"
+msgstr "Pembinaan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__company_id
+#: model:res.groups,name:ssi_employee_training.employee_training_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_employee_training
+#: model:res.groups,name:ssi_employee_training.employee_training_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Semua Anak Perusahaan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Terisi otomatis dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__correct_answer
+msgid "Correct Answer"
+msgstr "Jawaban Benar"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__create_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__create_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__create_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__create_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__create_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__date_end
+msgid "Date End"
+msgstr "Tanggal Selesai"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__date_start
+msgid "Date Start"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_employee_training
+#: model:employee_training_type,name:ssi_employee_training.employee_training_type_development
+msgid "Development"
+msgstr "Pengembangan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__display_name
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__display_name
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__display_name
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__display_name
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan Selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan mengeksekusi tombol 'Selesai'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__employee_id
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_search
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training
+#: model:ir.module.category,name:ssi_employee_training.employee_training_data_ownership_module_category
+#: model:ir.module.category,name:ssi_employee_training.employee_training_workflow_module_category
+msgid "Employee Training"
+msgstr "Pelatihan Karyawan"
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training_answer
+msgid "Employee Training Answer"
+msgstr "Jawaban Pelatihan Karyawan"
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training_participant
+msgid "Employee Training Participant"
+msgstr "Peserta Pelatihan Karyawan"
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training_question
+msgid "Employee Training Question"
+msgstr "Soal Pelatihan Karyawan"
+
+#. module: ssi_employee_training
+#: model:ir.model,name:ssi_employee_training.model_employee_training_type
+#: model:res.groups,name:ssi_employee_training.employee_training_type_configurator
+msgid "Employee Training Type"
+msgstr "Jenis Pelatihan Karyawan"
+
+#. module: ssi_employee_training
+#: model:ir.actions.act_window,name:ssi_employee_training.employee_training_type_action
+msgid "Employee Training Types"
+msgstr "Jenis Pelatihan Karyawan"
+
+#. module: ssi_employee_training
+#: model:ir.actions.act_window,name:ssi_employee_training.employee_training_action
+msgid "Employee Trainings"
+msgstr "Pelatihan Karyawan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__employee_id
+msgid "Employee that attends the training."
+msgstr "Karyawan yang mengikuti pelatihan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__participant_ids
+msgid "Employees that attend the training."
+msgstr "Karyawan yang mengikuti pelatihan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__certificate_name
+msgid "File name of the certificate."
+msgstr "Nama berkas sertifikat."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__material_name
+msgid "File name of the training material."
+msgstr "Nama berkas materi pelatihan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__activity_type_icon
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome mis. fa-tasks"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr "Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau informasi tambahan terkait transaksi."
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_search
+msgid "Group By"
+msgstr "Kelompokkan Berdasarkan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__activity_exception_icon
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_needaction
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_unread
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_needaction
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_has_error
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__is_correct
+msgid "Is Correct"
+msgstr "Benar"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_is_follower
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__correct_answer
+msgid ""
+"Key of the correct option. Only users in the training viewer group can read "
+"it. Option E can only be chosen when option E has a text."
+msgstr "Kunci pilihan yang benar. Hanya pengguna dalam grup penampil pelatihan yang dapat membacanya. Pilihan E hanya dapat dipilih bila pilihan E memiliki teks."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training____last_update
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer____last_update
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant____last_update
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question____last_update
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__write_uid
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__write_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__write_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__write_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__write_date
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__date_valid_until
+msgid ""
+"Last date the training result stays valid. Leave empty when the training "
+"result never expires. It can not be earlier than the end date."
+msgstr "Tanggal terakhir hasil pelatihan masih berlaku. Kosongkan bila hasil pelatihan tidak pernah kedaluwarsa. Tidak boleh lebih awal dari tanggal selesai."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengedit nomor dokumen"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+"Pengidentifikasi unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengidentifikasi unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Template penomoran harus disetel untuk melakukan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__material
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Material"
+msgstr "Materi"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__material_name
+msgid "Material File Name"
+msgstr "Nama Berkas Materi"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__material_url
+msgid "Material URL"
+msgstr "URL Materi"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_has_error
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__question_ids
+msgid ""
+"Multiple choice questions shared by the pre-test and the post-test. "
+"Questions can not be changed once any answer exists."
+msgstr "Soal pilihan ganda yang digunakan bersama oleh pre-test dan post-test. Soal tidak dapat diubah setelah ada jawaban."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_employee_training
+#: model:ir.actions.act_window,name:ssi_employee_training.employee_training_participant_action
+#: model:ir.ui.menu,name:ssi_employee_training.employee_training_participant_menu
+msgid "My Tests"
+msgstr "Tes Saya"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_summary
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_type_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__note
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah Kesalahan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_needaction_counter
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_has_error_counter
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__participant_count
+msgid "Number of participants of the training."
+msgstr "Jumlah peserta pelatihan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__question_count
+msgid "Number of questions of the training."
+msgstr "Jumlah soal pelatihan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__message_unread_counter
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Open Post-Test"
+msgstr "Buka Post-Test"
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Open Pre-Test"
+msgstr "Buka Pre-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_a
+msgid "Option A"
+msgstr "Pilihan A"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_b
+msgid "Option B"
+msgstr "Pilihan B"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_c
+msgid "Option C"
+msgstr "Pilihan C"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_d
+msgid "Option D"
+msgstr "Pilihan D"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__option_e
+msgid "Option E"
+msgstr "Pilihan E"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__answer
+msgid "Option chosen by the participant."
+msgstr "Pilihan yang dipilih peserta."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__sequence
+msgid "Order of the question on the test page."
+msgstr "Urutan soal pada halaman tes."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__organizer_id
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_search
+msgid "Organizer"
+msgstr "Penyelenggara"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__participant_id
+msgid "Participant"
+msgstr "Peserta"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__participant_id
+msgid "Participant that gave the answer."
+msgstr "Peserta yang memberikan jawaban."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__participant_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Participants"
+msgstr "Peserta"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__participant_count
+msgid "Participants Count"
+msgstr "Jumlah Peserta"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra\n"
+"  tingkat perusahaan, bukan mitra pengguna penanggung jawab."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__organizer_id
+msgid "Partner that organizes the training."
+msgstr "Mitra yang menyelenggarakan pelatihan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#: code:addons/ssi_employee_training/static/src/js/test_page.js:0
+#: model:ir.model.fields.selection,name:ssi_employee_training.selection__employee_training_answer__test_type__post
+#, python-format
+msgid "Post-Test"
+msgstr "Post-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_end_time
+msgid "Post-Test End Time"
+msgstr "Waktu Selesai Post-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__post_test_open
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_open
+msgid "Post-Test Open"
+msgstr "Post-Test Dibuka"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_score
+msgid "Post-Test Score"
+msgstr "Nilai Post-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_start_time
+msgid "Post-Test Start Time"
+msgstr "Waktu Mulai Post-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__post_test_submitted
+msgid "Post-Test Submitted"
+msgstr "Post-Test Terkirim"
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/models/employee_training_participant.py:0
+#: code:addons/ssi_employee_training/static/src/js/test_page.js:0
+#: model:ir.model.fields.selection,name:ssi_employee_training.selection__employee_training_answer__test_type__pre
+#, python-format
+msgid "Pre-Test"
+msgstr "Pre-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_end_time
+msgid "Pre-Test End Time"
+msgstr "Waktu Selesai Pre-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__pre_test_open
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_open
+msgid "Pre-Test Open"
+msgstr "Pre-Test Dibuka"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_score
+msgid "Pre-Test Score"
+msgstr "Nilai Pre-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_start_time
+msgid "Pre-Test Start Time"
+msgstr "Waktu Mulai Pre-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__pre_test_submitted
+msgid "Pre-Test Submitted"
+msgstr "Pre-Test Terkirim"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__question_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__question
+msgid "Question"
+msgstr "Soal"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__question_id
+msgid "Question that was answered."
+msgstr "Soal yang dijawab."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__question_ids
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_form
+msgid "Questions"
+msgstr "Soal"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__question_count
+msgid "Questions Count"
+msgstr "Jumlah Soal"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__activity_user_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang Persetujuan'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan mengeksekusi tombol 'Mulai Ulang'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_score
+msgid ""
+"Score of the post-test, from 0 to 5. It stays 0 until the post-test is "
+"submitted."
+msgstr "Nilai post-test, dari 0 sampai 5. Tetap 0 sampai post-test dikirim."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_score
+msgid ""
+"Score of the pre-test, from 0 to 5. It stays 0 until the pre-test is "
+"submitted."
+msgstr "Nilai pre-test, dari 0 sampai 5. Tetap 0 sampai pre-test dikirim."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_search
+msgid "Start Date"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan mengeksekusi tombol 'Mulai'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__activity_state
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo telah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas di masa depan."
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid "Submit"
+msgstr "Kirim"
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/static/src/js/test_page.js:0
+#, python-format
+msgid ""
+"Submit the test? You can not change your answers after submitting. "
+"Unanswered questions count as wrong."
+msgstr "Kirim tes? Anda tidak dapat mengubah jawaban setelah dikirim. Soal yang belum dijawab dihitung salah."
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Take Post-Test"
+msgstr "Kerjakan Post-Test"
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Take Pre-Test"
+msgstr "Kerjakan Pre-Test"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__terminate_reason_id
+msgid "Terminate Reason"
+msgstr "Alasan Penghentian"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__terminate_ok
+msgid ""
+"Terminate policy\n"
+"\n"
+"* If active user can see and execute 'Terminate' button"
+msgstr ""
+"Kebijakan penghentian\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Hentikan'"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__test_type
+msgid "Test Type"
+msgstr "Jenis Tes"
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid "Test submitted. Your score is"
+msgstr "Tes terkirim. Nilai Anda adalah"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__test_type
+msgid "Test that the answer belongs to."
+msgstr "Tes tempat jawaban ini berada."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_a
+msgid "Text of option A."
+msgstr "Teks pilihan A."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_b
+msgid "Text of option B."
+msgstr "Teks pilihan B."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_c
+msgid "Text of option C."
+msgstr "Teks pilihan C."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_d
+msgid "Text of option D."
+msgstr "Teks pilihan D."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__option_e
+msgid "Text of option E. Leave empty when the question has only four options."
+msgstr "Teks pilihan E. Kosongkan bila soal hanya memiliki empat pilihan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__question
+msgid "Text of the question."
+msgstr "Teks soal."
+
+#. module: ssi_employee_training
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_form
+msgid "Time"
+msgstr "Waktu"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_start_time
+msgid "Time the participant first opened the post-test."
+msgstr "Waktu peserta pertama kali membuka post-test."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_start_time
+msgid "Time the participant first opened the pre-test."
+msgstr "Waktu peserta pertama kali membuka pre-test."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__post_test_end_time
+msgid "Time the participant submitted the post-test."
+msgstr "Waktu peserta mengirim post-test."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__pre_test_end_time
+msgid "Time the participant submitted the pre-test."
+msgstr "Waktu peserta mengirim pre-test."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__training_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_question__training_id
+#: model:ir.ui.menu,name:ssi_employee_training.menu_employee_training_config
+#: model:ir.ui.menu,name:ssi_employee_training.menu_employee_training_root
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_participant_view_search
+msgid "Training"
+msgstr "Pelatihan"
+
+#. module: ssi_employee_training
+#: model:ir.ui.menu,name:ssi_employee_training.employee_training_type_menu
+msgid "Training Types"
+msgstr "Jenis Pelatihan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__material
+msgid "Training material file shared with the participants."
+msgstr "Berkas materi pelatihan yang dibagikan kepada peserta."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_question__training_id
+msgid "Training that owns the question."
+msgstr "Pelatihan pemilik soal."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__training_id
+msgid "Training that the employee attends."
+msgstr "Pelatihan yang diikuti karyawan."
+
+#. module: ssi_employee_training
+#: model:ir.ui.menu,name:ssi_employee_training.employee_training_menu
+msgid "Trainings"
+msgstr "Pelatihan"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__type_id
+#: model_terms:ir.ui.view,arch_db:ssi_employee_training.employee_training_view_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada catatan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__type_id
+msgid "Type of the training, for example development or coaching."
+msgstr "Jenis pelatihan, misalnya pengembangan atau pembinaan."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_unread
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_unread
+msgid "Unread Messages"
+msgstr "Pesan Belum Dibaca"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan Belum Dibaca"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_answer__user_id
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_participant__user_id
+#: model:res.groups,name:ssi_employee_training.employee_training_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_participant__user_id
+msgid "User of the employee. It decides who can take the tests."
+msgstr "Pengguna dari karyawan. Menentukan siapa yang dapat mengerjakan tes."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_answer__user_id
+msgid "User of the participant. It is the key of the access rule."
+msgstr "Pengguna dari peserta. Menjadi kunci aturan akses."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pembuat dokumen dapat berbeda dengan pengguna penanggung jawab\n"
+"* Terisi otomatis dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab default dapat diubah."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab meninjau dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__date_valid_until
+msgid "Valid Until"
+msgstr "Berlaku Sampai"
+
+#. module: ssi_employee_training
+#: model:res.groups,name:ssi_employee_training.employee_training_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_employee_training
+#: model:res.groups,name:ssi_employee_training.employee_training_viewer_group
+msgid "Viewer"
+msgstr "Penampil"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__material_url
+msgid "Web address of the training material, when it is hosted somewhere else."
+msgstr "Alamat web materi pelatihan, bila disimpan di tempat lain."
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training__website_message_ids
+#: model:ir.model.fields,field_description:ssi_employee_training.field_employee_training_type__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__website_message_ids
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training_type__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_employee_training
+#: model:ir.model.fields,help:ssi_employee_training.field_employee_training__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan oleh mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh mixin turunan\n"
+"  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+
+#. module: ssi_employee_training
+#. openerp-web
+#: code:addons/ssi_employee_training/static/src/xml/test_page.xml:0
+#, python-format
+msgid ""
+"Your answers are saved as you choose them. Questions left\n"
+"                        unanswered:"
+msgstr ""
+"Jawaban Anda tersimpan saat Anda memilihnya. Soal yang masih\n"
+"                        belum dijawab:"
