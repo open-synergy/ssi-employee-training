@@ -353,3 +353,302 @@ scenarios:
               registry['participant_p'].id)]).ids
         save_as: "seen_participant"
         expect_count: 1
+
+  - name:
+      "Employee Training OU - Operating unit user sees participants, questions and
+      answers of own operating unit only"
+    steps:
+      - step: "Create partner of operating unit 1"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou1_partner"
+        values:
+          name: "ETROU DET Partner 1"
+      - step: "Create operating unit 1"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou1"
+        values:
+          name: "ETROU DET Unit 1"
+          code: "ETROUDET1"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou1_partner.id"
+      - step: "Create partner of operating unit 2"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou2_partner"
+        values:
+          name: "ETROU DET Partner 2"
+      - step: "Create operating unit 2"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou2"
+        values:
+          name: "ETROU DET Unit 2"
+          code: "ETROUDET2"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou2_partner.id"
+      - step: "Create training type"
+        action: "create"
+        model: "employee_training_type"
+        save_as: "type"
+        values:
+          name: "ETROU DET Type"
+          code: "ETROU-DET"
+      - step: "Create organizer partner"
+        action: "create"
+        model: "res.partner"
+        save_as: "organizer"
+        values:
+          name: "ETROU DET Organizer"
+      - step: "Create user user_a (operating unit and viewer groups)"
+        action: "create"
+        model: "res.users"
+        save_as: "user_a"
+        values:
+          name: "ETROU DET user_a"
+          login: "etrou_det_user_a@example.com"
+          company_id: "REF: base.main_company"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_employee_training.employee_training_viewer_group"
+                - "REF: ssi_employee_training_operating_unit.employee_training_ou_group"
+          assigned_operating_unit_ids:
+            - - 6
+              - 0
+              - - "REC: ou1.id"
+          default_operating_unit_id: "REC: ou1.id"
+      - step: "Create employee of operating unit 1"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp1"
+        values:
+          name: "ETROU DET Employee 1"
+      - step: "Create training of operating unit 1"
+        action: "create"
+        model: "employee_training"
+        save_as: "t1"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: organizer.id"
+          operating_unit_id: "REC: ou1.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+      - step: "Create question of operating unit 1"
+        action: "create"
+        model: "employee_training_question"
+        save_as: "q1"
+        values:
+          training_id: "REC: t1.id"
+          sequence: 10
+          question: "Question 1"
+          option_a: "Option A"
+          option_b: "Option B"
+          option_c: "Option C"
+          option_d: "Option D"
+          correct_answer: "a"
+      - step: "Create participant of operating unit 1"
+        action: "create"
+        model: "employee_training_participant"
+        save_as: "p1"
+        values:
+          training_id: "REC: t1.id"
+          employee_id: "REC: emp1.id"
+      - step: "Confirm training of operating unit 1"
+        action: "call"
+        target: "t1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve training of operating unit 1"
+        action: "call"
+        target: "t1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Open pre-test of operating unit 1"
+        action: "call"
+        target: "t1"
+        method: "action_open_pre_test"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create answer of operating unit 1"
+        action: "create"
+        model: "employee_training_answer"
+        save_as: "a1"
+        values:
+          participant_id: "REC: p1.id"
+          question_id: "REC: q1.id"
+          test_type: "pre"
+          answer: "a"
+      - step: "Create employee of operating unit 2"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp2"
+        values:
+          name: "ETROU DET Employee 2"
+      - step: "Create training of operating unit 2"
+        action: "create"
+        model: "employee_training"
+        save_as: "t2"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: organizer.id"
+          operating_unit_id: "REC: ou2.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+      - step: "Create question of operating unit 2"
+        action: "create"
+        model: "employee_training_question"
+        save_as: "q2"
+        values:
+          training_id: "REC: t2.id"
+          sequence: 10
+          question: "Question 2"
+          option_a: "Option A"
+          option_b: "Option B"
+          option_c: "Option C"
+          option_d: "Option D"
+          correct_answer: "a"
+      - step: "Create participant of operating unit 2"
+        action: "create"
+        model: "employee_training_participant"
+        save_as: "p2"
+        values:
+          training_id: "REC: t2.id"
+          employee_id: "REC: emp2.id"
+      - step: "Confirm training of operating unit 2"
+        action: "call"
+        target: "t2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve training of operating unit 2"
+        action: "call"
+        target: "t2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Open pre-test of operating unit 2"
+        action: "call"
+        target: "t2"
+        method: "action_open_pre_test"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create answer of operating unit 2"
+        action: "create"
+        model: "employee_training_answer"
+        save_as: "a2"
+        values:
+          participant_id: "REC: p2.id"
+          question_id: "REC: q2.id"
+          test_type: "pre"
+          answer: "a"
+      - step:
+          "Operating unit 1 user sees employee_training_participant of operating unit 1"
+        action: "search"
+        model: "employee_training_participant"
+        domain:
+          - ["training_id", "=", "EVAL: registry['t1'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL:
+              env['employee_training_participant'].with_user(registry['user_a']).search(
+              [('training_id', '=', registry['t1'].id)]).ids
+        save_as: "seen_p1"
+        expect_count: 1
+      - step:
+          "Operating unit 1 user sees employee_training_question of operating unit 1"
+        action: "search"
+        model: "employee_training_question"
+        domain:
+          - ["training_id", "=", "EVAL: registry['t1'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL:
+              env['employee_training_question'].with_user(registry['user_a']).search(
+              [('training_id', '=', registry['t1'].id)]).ids
+        save_as: "seen_q1"
+        expect_count: 1
+      - step: "Operating unit 1 user sees employee_training_answer of operating unit 1"
+        action: "search"
+        model: "employee_training_answer"
+        domain:
+          - ["participant_id.training_id", "=", "EVAL: registry['t1'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL:
+              env['employee_training_answer'].with_user(registry['user_a']).search(
+              [('participant_id.training_id', '=', registry['t1'].id)]).ids
+        save_as: "seen_a1"
+        expect_count: 1
+      - step:
+          "Operating unit 1 user does not see employee_training_participant of operating
+          unit 2"
+        action: "search"
+        model: "employee_training_participant"
+        domain:
+          - ["training_id", "=", "EVAL: registry['t2'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL:
+              env['employee_training_participant'].with_user(registry['user_a']).search(
+              [('training_id', '=', registry['t2'].id)]).ids
+        save_as: "seen_p2"
+        expect_count: 0
+      - step:
+          "Operating unit 1 user does not see employee_training_question of operating
+          unit 2"
+        action: "search"
+        model: "employee_training_question"
+        domain:
+          - ["training_id", "=", "EVAL: registry['t2'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL:
+              env['employee_training_question'].with_user(registry['user_a']).search(
+              [('training_id', '=', registry['t2'].id)]).ids
+        save_as: "seen_q2"
+        expect_count: 0
+      - step:
+          "Operating unit 1 user does not see employee_training_answer of operating unit
+          2"
+        action: "search"
+        model: "employee_training_answer"
+        domain:
+          - ["participant_id.training_id", "=", "EVAL: registry['t2'].id"]
+          - - "id"
+            - "in"
+            - >-
+              EVAL:
+              env['employee_training_answer'].with_user(registry['user_a']).search(
+              [('participant_id.training_id', '=', registry['t2'].id)]).ids
+        save_as: "seen_a2"
+        expect_count: 0
