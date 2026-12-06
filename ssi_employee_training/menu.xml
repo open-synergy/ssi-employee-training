@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <menuitem
+        id="menu_employee_training_root"
+        name="Training"
+        parent="ssi_hr.hr_career_management_menu"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_employee_training_config"
+        name="Training"
+        parent="ssi_hr.menu_career_configuration"
+        sequence="30"
+    />
+</odoo>

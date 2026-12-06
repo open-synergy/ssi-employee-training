@@ -1,0 +1,3292 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "Employee Training - Workflow: draft to done"
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type WF
+          code: TTT-WF
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer WF
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A WF
+          login: ett_WF_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A WF
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: Open post-test
+        action: call
+        target: training
+        method: action_open_post_test
+        as_user: base.user_admin
+        asserts:
+          post_test_open:
+            type: value
+            expected: true
+      - step: Done training
+        action: call
+        target: training
+        method: action_done
+        as_user: base.user_admin
+        context:
+          bypass_policy_check: true
+        asserts:
+          state:
+            type: value
+            expected: done
+          pre_test_open:
+            type: value
+            expected: false
+          post_test_open:
+            type: value
+            expected: false
+  - name: Employee Training - Reject workflow
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type RJ
+          code: TTT-RJ
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer RJ
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A RJ
+          login: ett_RJ_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A RJ
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Reject training
+        action: call
+        target: training
+        method: action_reject_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: reject
+  - name: Employee Training - Cancel workflow
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type CN
+          code: TTT-CN
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer CN
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A CN
+          login: ett_CN_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A CN
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Create cancel reason
+        action: create
+        model: base.cancel_reason
+        save_as: reason
+        values:
+          name: Test Training Cancel
+          code: TTC-CN
+          global_use: true
+      - step: Cancel training through reason wizard
+        action: wizard
+        model: base.select_cancel_reason
+        target: training
+        as_user: base.user_admin
+        context:
+          bypass_policy_check: true
+        values:
+          cancel_reason_id: "REC: reason.id"
+        method: action_confirm
+        asserts:
+          state:
+            type: value
+            expected: cancel
+  - name: Employee Training - Terminate workflow
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type TM
+          code: TTT-TM
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer TM
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A TM
+          login: ett_TM_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A TM
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: true
+      - step: Create terminate reason
+        action: create
+        model: base.terminate_reason
+        save_as: reason
+        values:
+          name: Test Training Terminate
+          code: TTC-TM
+          global_use: true
+      - step: Terminate training through reason wizard
+        action: wizard
+        model: base.select_terminate_reason
+        target: training
+        as_user: base.user_admin
+        context:
+          bypass_policy_check: true
+        values:
+          terminate_reason_id: "REC: reason.id"
+        method: action_confirm
+        asserts:
+          state:
+            type: value
+            expected: terminate
+          pre_test_open:
+            type: value
+            expected: false
+  - name: Employee Training - Duplicate participant rejected
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type DP
+          code: TTT-DP
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer DP
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A DP
+          login: ett_DP_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A DP
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Duplicate participant is rejected
+        action: create
+        model: employee_training_participant
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+        expect_error:
+          type: ValidationError
+  - name: Employee Training - Correct answer E needs option E
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type KE
+          code: TTT-KE
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer KE
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A KE
+          login: ett_KE_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A KE
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Key E without option E is rejected
+        action: create
+        model: employee_training_question
+        values:
+          training_id: "REC: training.id"
+          question: Q
+          option_a: A
+          option_b: B
+          option_c: C
+          option_d: D
+          correct_answer: e
+        expect_error:
+          type: ValidationError
+      - step: Key E with option E is accepted
+        action: create
+        model: employee_training_question
+        save_as: good
+        values:
+          training_id: "REC: training.id"
+          question: Q
+          option_a: A
+          option_b: B
+          option_c: C
+          option_d: D
+          option_e: E
+          correct_answer: e
+      - step: Option E question is created
+        action: assert
+        target: good
+        asserts:
+          id:
+            type: value
+            operator: is_truthy
+  - name: Employee Training - Valid until not before end date
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type VU
+          code: TTT-VU
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer VU
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A VU
+          login: ett_VU_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A VU
+          user_id: "REC: user_a.id"
+      - step: Valid until before end date is rejected
+        action: create
+        model: employee_training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+          date_valid_until: "2026-01-15"
+        as_user: base.user_admin
+        expect_error:
+          type: ValidationError
+      - step: Valid until after end date is accepted
+        action: create
+        model: employee_training
+        save_as: good
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+          date_valid_until: "2027-01-31"
+        as_user: base.user_admin
+      - step: Training is created
+        action: assert
+        target: good
+        asserts:
+          id:
+            type: value
+            operator: is_truthy
+  - name: Employee Training - Open test needs open state
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type OD
+          code: TTT-OD
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer OD
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A OD
+          login: ett_OD_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A OD
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Open pre-test on draft is rejected
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+  - name: Employee Training - Open test needs questions
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type OQ
+          code: TTT-OQ
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer OQ
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A OQ
+          login: ett_OQ_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A OQ
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test without question is rejected
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+  - name: Employee Training - Score 3 correct of 4 is 3.75
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type S1
+          code: TTT-S1
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer S1
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A S1
+          login: ett_S1_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A S1
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Start pre-test returns the test page action
+        action: call
+        target: participant_a
+        method: action_start_pre_test
+        as_user: user_a
+      - step: Answer question 1
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Answer question 2
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+      - step: Answer question 3
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q3.id"
+          - a
+      - step: Answer question 4
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q4.id"
+          - b
+      - step: Submit pre-test
+        action: call
+        target: participant_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: Pre-test score
+        action: assert
+        target: participant_a
+        asserts:
+          pre_test_score:
+            type: value
+            expected: 3.75
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_end_time:
+            type: value
+            operator: is_truthy
+          post_test_submitted:
+            type: value
+            expected: false
+        as_user: user_a
+  - name: Employee Training - Score 2 correct of 4 is 2.5
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type S2
+          code: TTT-S2
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer S2
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A S2
+          login: ett_S2_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A S2
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Answer question 1
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Answer question 2
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+      - step: Answer question 3
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q3.id"
+          - b
+      - step: Answer question 4
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q4.id"
+          - b
+      - step: Submit pre-test
+        action: call
+        target: participant_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: Pre-test score
+        action: assert
+        target: participant_a
+        asserts:
+          pre_test_score:
+            type: value
+            expected: 2.5
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_end_time:
+            type: value
+            operator: is_truthy
+          post_test_submitted:
+            type: value
+            expected: false
+        as_user: user_a
+  - name: Employee Training - Score 0 correct of 4 is 1.0
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type S3
+          code: TTT-S3
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer S3
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A S3
+          login: ett_S3_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A S3
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Answer question 1
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - b
+      - step: Answer question 2
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - b
+      - step: Answer question 3
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q3.id"
+          - b
+      - step: Answer question 4
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q4.id"
+          - b
+      - step: Submit pre-test
+        action: call
+        target: participant_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: Pre-test score
+        action: assert
+        target: participant_a
+        asserts:
+          pre_test_score:
+            type: value
+            expected: 1.0
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_end_time:
+            type: value
+            operator: is_truthy
+          post_test_submitted:
+            type: value
+            expected: false
+        as_user: user_a
+  - name: Employee Training - Score 7 correct of 10 is 3.5
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type S4
+          code: TTT-S4
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer S4
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A S4
+          login: ett_S4_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A S4
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 5
+        action: create
+        model: employee_training_question
+        save_as: q5
+        values:
+          training_id: "REC: training.id"
+          sequence: 50
+          question: Question 5
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 6
+        action: create
+        model: employee_training_question
+        save_as: q6
+        values:
+          training_id: "REC: training.id"
+          sequence: 60
+          question: Question 6
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 7
+        action: create
+        model: employee_training_question
+        save_as: q7
+        values:
+          training_id: "REC: training.id"
+          sequence: 70
+          question: Question 7
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 8
+        action: create
+        model: employee_training_question
+        save_as: q8
+        values:
+          training_id: "REC: training.id"
+          sequence: 80
+          question: Question 8
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 9
+        action: create
+        model: employee_training_question
+        save_as: q9
+        values:
+          training_id: "REC: training.id"
+          sequence: 90
+          question: Question 9
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 10
+        action: create
+        model: employee_training_question
+        save_as: q10
+        values:
+          training_id: "REC: training.id"
+          sequence: 100
+          question: Question 10
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Answer question 1
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Answer question 2
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+      - step: Answer question 3
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q3.id"
+          - a
+      - step: Answer question 4
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q4.id"
+          - a
+      - step: Answer question 5
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q5.id"
+          - a
+      - step: Answer question 6
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q6.id"
+          - a
+      - step: Answer question 7
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q7.id"
+          - a
+      - step: Answer question 8
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q8.id"
+          - b
+      - step: Answer question 9
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q9.id"
+          - b
+      - step: Answer question 10
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q10.id"
+          - b
+      - step: Submit pre-test
+        action: call
+        target: participant_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: Pre-test score
+        action: assert
+        target: participant_a
+        asserts:
+          pre_test_score:
+            type: value
+            expected: 3.5
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_end_time:
+            type: value
+            operator: is_truthy
+          post_test_submitted:
+            type: value
+            expected: false
+        as_user: user_a
+  - name: Employee Training - Score 1 correct of 1 is 5.0
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type S5
+          code: TTT-S5
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer S5
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A S5
+          login: ett_S5_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A S5
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Answer question 1
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Submit pre-test
+        action: call
+        target: participant_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: Pre-test score
+        action: assert
+        target: participant_a
+        asserts:
+          pre_test_score:
+            type: value
+            expected: 5.0
+          pre_test_submitted:
+            type: value
+            expected: true
+          pre_test_end_time:
+            type: value
+            operator: is_truthy
+          post_test_submitted:
+            type: value
+            expected: false
+        as_user: user_a
+  - name: Employee Training - Post-test score is stored
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type PT
+          code: TTT-PT
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer PT
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A PT
+          login: ett_PT_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A PT
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open post-test
+        action: call
+        target: training
+        method: action_open_post_test
+        as_user: base.user_admin
+      - step: Start post-test returns the test page action
+        action: call
+        target: participant_a
+        method: action_start_post_test
+        as_user: user_a
+      - step: Answer question 1
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - post
+          - "REC: q1.id"
+          - a
+      - step: Answer question 2
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - post
+          - "REC: q2.id"
+          - a
+      - step: Answer question 3
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - post
+          - "REC: q3.id"
+          - a
+      - step: Answer question 4
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - post
+          - "REC: q4.id"
+          - b
+      - step: Submit post-test
+        action: call
+        target: participant_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - post
+      - step: Post-test score
+        action: assert
+        target: participant_a
+        asserts:
+          post_test_score:
+            type: value
+            expected: 3.75
+          post_test_submitted:
+            type: value
+            expected: true
+          pre_test_submitted:
+            type: value
+            expected: false
+        as_user: user_a
+      - step: Close post-test
+        action: call
+        target: training
+        method: action_close_post_test
+        as_user: base.user_admin
+        asserts:
+          post_test_open:
+            type: value
+            expected: false
+  - name: Employee Training - Never submitted stays empty
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type NS
+          code: TTT-NS
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer NS
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A NS
+          login: ett_NS_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A NS
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Answer question 1
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Answer question 2
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+      - step: Answer question 3
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q3.id"
+          - a
+      - step: Answer question 4
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q4.id"
+          - a
+      - step: Close pre-test
+        action: call
+        target: training
+        method: action_close_pre_test
+        as_user: base.user_admin
+        asserts:
+          pre_test_open:
+            type: value
+            expected: false
+      - step: Not submitted participant has no score
+        action: assert
+        target: participant_a
+        asserts:
+          pre_test_submitted:
+            type: value
+            expected: false
+          pre_test_score:
+            type: value
+            expected: 0.0
+  - name: Employee Training - Submitted test can not repeat
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type RP
+          code: TTT-RP
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer RP
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A RP
+          login: ett_RP_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A RP
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Answer question 1
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Answer question 2
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+      - step: Answer question 3
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q3.id"
+          - a
+      - step: Answer question 4
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q4.id"
+          - a
+      - step: Submit pre-test
+        action: call
+        target: participant_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+      - step: Save answer after submit is rejected
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - b
+        expect_error:
+          type: UserError
+      - step: Submit again is rejected
+        action: call
+        target: participant_a
+        method: submit_test
+        as_user: user_a
+        args:
+          - pre
+        expect_error:
+          type: UserError
+  - name: Employee Training - Closed test refuses answers
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type CL
+          code: TTT-CL
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer CL
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A CL
+          login: ett_CL_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A CL
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Save one answer
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Close pre-test
+        action: call
+        target: training
+        method: action_close_pre_test
+        as_user: base.user_admin
+      - step: Save answer on closed test is rejected
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q2.id"
+          - a
+        expect_error:
+          type: UserError
+      - step: Post-test was never opened
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - post
+          - "REC: q1.id"
+          - a
+        expect_error:
+          type: UserError
+  - name: Employee Training - Answer is upserted
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type OP
+          code: TTT-OP
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer OP
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A OP
+          login: ett_OP_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A OP
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Save an invalid option is rejected
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - e
+        expect_error:
+          type: UserError
+      - step: Save an unknown test type is rejected
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - mid
+          - "REC: q1.id"
+          - a
+        expect_error:
+          type: UserError
+      - step: Save an answer replaces the previous one
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Save another answer for the same question
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - c
+      - step: Count saved answers
+        action: search
+        model: employee_training_answer
+        domain:
+          - - participant_id
+            - "="
+            - "REC: participant_a.id"
+        save_as: saved
+        expect_count: 1
+  - name: Employee Training - Questions locked after answers
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type QL
+          code: TTT-QL
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer QL
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A QL
+          login: ett_QL_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A QL
+          user_id: "REC: user_a.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Save one answer
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_a
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+      - step: Write question is rejected
+        action: write
+        target: q1
+        values:
+          question: Changed
+        expect_error:
+          type: UserError
+      - step: Unlink question is rejected
+        action: unlink
+        target: q2
+        expect_error:
+          type: UserError
+      - step: Create question is rejected
+        action: create
+        model: employee_training_question
+        values:
+          training_id: "REC: training.id"
+          question: New
+          option_a: A
+          option_b: B
+          option_c: C
+          option_d: D
+          correct_answer: a
+        expect_error:
+          type: UserError
+  - name: Employee Training - Participants are isolated
+    steps:
+      - step: Create training type
+        action: create
+        model: employee_training_type
+        save_as: type
+        values:
+          name: Test Training Type AC
+          code: TTT-AC
+      - step: Create organizer partner
+        action: create
+        model: res.partner
+        save_as: partner
+        values:
+          name: Test Training Organizer AC
+      - step: Create user a
+        action: create
+        model: res.users
+        save_as: user_a
+        values:
+          name: Test Trainee A AC
+          login: ett_AC_a@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee a
+        action: create
+        model: hr.employee
+        save_as: employee_a
+        values:
+          name: Test Trainee A AC
+          user_id: "REC: user_a.id"
+      - step: Create user b
+        action: create
+        model: res.users
+        save_as: user_b
+        values:
+          name: Test Trainee B AC
+          login: ett_AC_b@example.com
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: Create employee b
+        action: create
+        model: hr.employee
+        save_as: employee_b
+        values:
+          name: Test Trainee B AC
+          user_id: "REC: user_b.id"
+      - step: Create training
+        action: create
+        model: employee_training
+        save_as: training
+        values:
+          type_id: "REC: type.id"
+          organizer_id: "REC: partner.id"
+          date_start: "2026-01-01"
+          date_end: "2026-01-31"
+        as_user: base.user_admin
+      - step: Create question 1
+        action: create
+        model: employee_training_question
+        save_as: q1
+        values:
+          training_id: "REC: training.id"
+          sequence: 10
+          question: Question 1
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 2
+        action: create
+        model: employee_training_question
+        save_as: q2
+        values:
+          training_id: "REC: training.id"
+          sequence: 20
+          question: Question 2
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 3
+        action: create
+        model: employee_training_question
+        save_as: q3
+        values:
+          training_id: "REC: training.id"
+          sequence: 30
+          question: Question 3
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create question 4
+        action: create
+        model: employee_training_question
+        save_as: q4
+        values:
+          training_id: "REC: training.id"
+          sequence: 40
+          question: Question 4
+          option_a: Option A
+          option_b: Option B
+          option_c: Option C
+          option_d: Option D
+          correct_answer: a
+      - step: Create participant a
+        action: create
+        model: employee_training_participant
+        save_as: participant_a
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_a.id"
+      - step: Create participant b
+        action: create
+        model: employee_training_participant
+        save_as: participant_b
+        values:
+          training_id: "REC: training.id"
+          employee_id: "REC: employee_b.id"
+      - step: Confirm training
+        action: call
+        target: training
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve training
+        action: call
+        target: training
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+          name:
+            type: value
+            operator: not_equals
+            expected: /
+      - step: Open pre-test
+        action: call
+        target: training
+        method: action_open_pre_test
+        as_user: base.user_admin
+      - step: Participant B sees only own participant
+        action: search
+        model: employee_training_participant
+        as_user: user_b
+        domain:
+          - - training_id
+            - "="
+            - "REC: training.id"
+        save_as: seen
+        expect_count: 1
+      - step: Participant B can not answer for participant A
+        action: call
+        target: participant_a
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q1.id"
+          - a
+        expect_error:
+          type: AccessError
+      - step: Participant B can not start the test of participant A
+        action: call
+        target: participant_a
+        method: action_start_pre_test
+        as_user: user_b
+        expect_error:
+          type: AccessError
+      - step: Participant B can not read the correct answer
+        action: call
+        target: q1
+        method: read
+        as_user: user_b
+        args:
+          - - correct_answer
+        expect_error:
+          type: AccessError
+      - step: Participant B can take own test
+        action: call
+        target: participant_b
+        method: save_answer
+        as_user: user_b
+        args:
+          - pre
+          - "REC: q1.id"
+          - a

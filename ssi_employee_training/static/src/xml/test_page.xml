@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-name="ssi_employee_training.TestPage">
+        <div class="o_employee_training_test_page">
+            <div class="o_employee_training_test_header">
+                <h2 class="o_employee_training_title" t-esc="widget.getTitle()" />
+                <t t-if="widget.data.submitted">
+                    <div class="o_employee_training_result alert alert-success">
+                        Test submitted. Your score is
+                        <strong
+                            class="o_employee_training_score"
+                            t-esc="widget.data.score"
+                        />.
+                    </div>
+                </t>
+                <t t-else="">
+                    <p class="o_employee_training_hint">
+                        Your answers are saved as you choose them. Questions left
+                        unanswered:
+                        <strong
+                            class="o_employee_training_unanswered"
+                            t-esc="widget.getUnansweredCount()"
+                        />
+                    </p>
+                </t>
+            </div>
+            <div class="o_employee_training_questions">
+                <t t-foreach="widget.data.questions" t-as="question">
+                    <div
+                        class="o_employee_training_question card"
+                        t-att-data-question-id="question.id"
+                    >
+                        <div class="card-body">
+                            <p class="o_employee_training_question_text">
+                                <strong t-esc="question_index + 1" />.
+                                <t t-esc="question.question" />
+                            </p>
+                            <t t-foreach="question.options" t-as="option">
+                                <label class="o_employee_training_option_label">
+                                    <input
+                                        type="radio"
+                                        class="o_employee_training_option"
+                                        t-att-name="'question_' + question.id"
+                                        t-att-value="option.key"
+                                        t-att-data-question-id="question.id"
+                                        t-att-checked="widget.data.answers[question.id] === option.key ? 'checked' : undefined"
+                                        t-att-disabled="widget.data.submitted ? 'disabled' : undefined"
+                                    />
+                                    <span
+                                        class="o_employee_training_option_key"
+                                        t-esc="option.key.toUpperCase()"
+                                    />.
+                                    <t t-esc="option.text" />
+                                </label>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <t t-if="!widget.data.submitted">
+                <button
+                    type="button"
+                    class="o_employee_training_submit btn btn-primary"
+                >Submit</button>
+            </t>
+        </div>
+    </t>
+</templates>

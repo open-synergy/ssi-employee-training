@@ -1,0 +1,28 @@
+// Copyright 2026 OpenSynergy Indonesia
+// Copyright 2026 PT. Simetri Sinergi Indonesia
+// License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+.o_employee_training_test_page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+    overflow-y: auto;
+
+    .o_employee_training_question {
+        margin-bottom: 12px;
+    }
+
+    .o_employee_training_option_label {
+        display: block;
+        margin: 4px 0;
+        cursor: pointer;
+    }
+
+    .o_employee_training_option {
+        margin-right: 8px;
+    }
+
+    .o_employee_training_option_key {
+        font-weight: bold;
+    }
+}

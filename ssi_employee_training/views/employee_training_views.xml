@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="employee_training_view_search" model="ir.ui.view">
+        <field name="name">employee_training - search</field>
+        <field name="model">employee_training</field>
+        <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="type_id" />
+                    <field name="organizer_id" />
+                    <field name="date_start" />
+                    <field name="date_end" />
+                </xpath>
+                <xpath expr="//filter[@name='grp_state']" position="after">
+                    <filter
+                        name="grp_type"
+                        string="Type"
+                        context="{'group_by':'type_id'}"
+                    />
+                    <filter
+                        name="grp_organizer"
+                        string="Organizer"
+                        context="{'group_by':'organizer_id'}"
+                    />
+                    <filter
+                        name="grp_date_start"
+                        string="Start Date"
+                        context="{'group_by':'date_start'}"
+                    />
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="employee_training_view_tree" model="ir.ui.view">
+        <field name="name">employee_training - tree</field>
+        <field name="model">employee_training</field>
+        <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_tree"
+        />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="type_id" />
+                    <field name="organizer_id" />
+                    <field name="date_start" />
+                    <field name="date_end" />
+                    <field name="date_valid_until" optional="hide" />
+                    <field name="participant_count" />
+                    <field name="question_count" optional="hide" />
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="employee_training_view_form" model="ir.ui.view">
+        <field name="name">employee_training - form</field>
+        <field name="model">employee_training</field>
+        <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_form"
+        />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//header" position="inside">
+                    <button
+                        name="action_open_pre_test"
+                        string="Open Pre-Test"
+                        type="object"
+                        groups="ssi_employee_training.employee_training_user_group"
+                        attrs="{'invisible':['|',('state','!=','open'),('pre_test_open','=',True)]}"
+                    />
+                    <button
+                        name="action_close_pre_test"
+                        string="Close Pre-Test"
+                        type="object"
+                        groups="ssi_employee_training.employee_training_user_group"
+                        attrs="{'invisible':[('pre_test_open','=',False)]}"
+                    />
+                    <button
+                        name="action_open_post_test"
+                        string="Open Post-Test"
+                        type="object"
+                        groups="ssi_employee_training.employee_training_user_group"
+                        attrs="{'invisible':['|',('state','!=','open'),('post_test_open','=',True)]}"
+                    />
+                    <button
+                        name="action_close_post_test"
+                        string="Close Post-Test"
+                        type="object"
+                        groups="ssi_employee_training.employee_training_user_group"
+                        attrs="{'invisible':[('post_test_open','=',False)]}"
+                    />
+                </xpath>
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="type_id" />
+                    <field name="organizer_id" />
+                </xpath>
+                <xpath expr="//group[@name='header_right']" position="inside">
+                    <field name="date_start" />
+                    <field name="date_end" />
+                    <field name="date_valid_until" />
+                    <field name="pre_test_open" />
+                    <field name="post_test_open" />
+                </xpath>
+                <xpath expr="//page[@name='note']" position="before">
+                    <page name="participant" string="Participants">
+                        <field name="participant_ids" colspan="4" nolabel="1">
+                            <tree editable="bottom">
+                                <field name="employee_id" />
+                                <field name="pre_test_submitted" />
+                                <field
+                                    name="pre_test_score"
+                                    attrs="{'invisible':[('pre_test_submitted','=',False)]}"
+                                />
+                                <field name="post_test_submitted" />
+                                <field
+                                    name="post_test_score"
+                                    attrs="{'invisible':[('post_test_submitted','=',False)]}"
+                                />
+                                <field name="certificate_name" invisible="1" />
+                                <field name="certificate" filename="certificate_name" />
+                            </tree>
+                            <form>
+                                <group name="participant_group_1" colspan="4" col="2">
+                                    <field name="employee_id" />
+                                    <field name="pre_test_submitted" />
+                                    <field name="pre_test_score" />
+                                    <field name="post_test_submitted" />
+                                    <field name="post_test_score" />
+                                    <field name="certificate_name" invisible="1" />
+                                    <field
+                                        name="certificate"
+                                        filename="certificate_name"
+                                    />
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                    <page name="question" string="Questions">
+                        <field name="question_ids" colspan="4" nolabel="1">
+                            <tree editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="question" />
+                                <field name="option_a" />
+                                <field name="option_b" />
+                                <field name="option_c" />
+                                <field name="option_d" />
+                                <field name="option_e" />
+                                <field name="correct_answer" />
+                            </tree>
+                            <form>
+                                <group name="question_group_1" colspan="4" col="2">
+                                    <field name="sequence" />
+                                    <field name="question" />
+                                    <field name="option_a" />
+                                    <field name="option_b" />
+                                    <field name="option_c" />
+                                    <field name="option_d" />
+                                    <field name="option_e" />
+                                    <field name="correct_answer" />
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                    <page name="material" string="Material">
+                        <group name="material_1" colspan="4" col="2">
+                            <field name="material_name" invisible="1" />
+                            <field name="material" filename="material_name" />
+                            <field name="material_url" widget="url" />
+                        </group>
+                    </page>
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="employee_training_action" model="ir.actions.act_window">
+        <field name="name">Employee Trainings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee_training</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="employee_training_menu"
+        name="Trainings"
+        action="employee_training_action"
+        groups="employee_training_viewer_group"
+        parent="menu_employee_training_root"
+        sequence="10"
+    />
+</odoo>

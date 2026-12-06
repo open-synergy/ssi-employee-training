@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="employee_training_participant_view_search" model="ir.ui.view">
+        <field name="name">employee_training_participant - search</field>
+        <field name="model">employee_training_participant</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="training_id" />
+                <field name="employee_id" />
+                <group name="group_by" string="Group By">
+                    <filter
+                        name="grp_training"
+                        string="Training"
+                        context="{'group_by':'training_id'}"
+                    />
+                    <filter
+                        name="grp_employee"
+                        string="Employee"
+                        context="{'group_by':'employee_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="employee_training_participant_view_tree" model="ir.ui.view">
+        <field name="name">employee_training_participant - tree</field>
+        <field name="model">employee_training_participant</field>
+        <field name="arch" type="xml">
+            <tree create="false" delete="false">
+                <field name="training_id" />
+                <field name="employee_id" />
+                <field name="pre_test_open" />
+                <field name="pre_test_submitted" />
+                <field
+                    name="pre_test_score"
+                    attrs="{'invisible':[('pre_test_submitted','=',False)]}"
+                />
+                <field name="post_test_open" />
+                <field name="post_test_submitted" />
+                <field
+                    name="post_test_score"
+                    attrs="{'invisible':[('post_test_submitted','=',False)]}"
+                />
+            </tree>
+        </field>
+    </record>
+
+    <record id="employee_training_participant_view_form" model="ir.ui.view">
+        <field name="name">employee_training_participant - form</field>
+        <field name="model">employee_training_participant</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <button
+                        name="action_start_pre_test"
+                        string="Take Pre-Test"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible':['|',('pre_test_open','=',False),('pre_test_submitted','=',True)]}"
+                    />
+                    <button
+                        name="action_start_post_test"
+                        string="Take Post-Test"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible':['|',('post_test_open','=',False),('post_test_submitted','=',True)]}"
+                    />
+                </header>
+                <sheet>
+                    <group name="group_1" colspan="4" col="2">
+                        <group name="group_1_left" colspan="1" col="2">
+                            <field name="training_id" />
+                            <field name="employee_id" />
+                            <field name="user_id" invisible="1" />
+                            <field name="pre_test_open" invisible="1" />
+                            <field name="post_test_open" invisible="1" />
+                        </group>
+                        <group name="group_1_right" colspan="1" col="2">
+                            <field name="pre_test_submitted" />
+                            <field
+                                name="pre_test_score"
+                                attrs="{'invisible':[('pre_test_submitted','=',False)]}"
+                            />
+                            <field name="post_test_submitted" />
+                            <field
+                                name="post_test_score"
+                                attrs="{'invisible':[('post_test_submitted','=',False)]}"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="time" string="Time">
+                            <group name="time_1" colspan="4" col="2">
+                                <field name="pre_test_start_time" />
+                                <field name="pre_test_end_time" />
+                                <field name="post_test_start_time" />
+                                <field name="post_test_end_time" />
+                            </group>
+                        </page>
+                        <page name="certificate" string="Certificate">
+                            <group name="certificate_1" colspan="4" col="2">
+                                <field name="certificate_name" invisible="1" />
+                                <field name="certificate" filename="certificate_name" />
+                            </group>
+                        </page>
+                        <page
+                            name="answer"
+                            string="Answers"
+                            groups="ssi_employee_training.employee_training_viewer_group"
+                        >
+                            <field name="answer_ids" colspan="4" nolabel="1">
+                                <tree>
+                                    <field name="question_id" />
+                                    <field name="test_type" />
+                                    <field name="answer" />
+                                    <field name="is_correct" />
+                                </tree>
+                                <form>
+                                    <group name="answer_group_1" colspan="4" col="2">
+                                        <field name="question_id" />
+                                        <field name="test_type" />
+                                        <field name="answer" />
+                                        <field name="is_correct" />
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="employee_training_participant_action" model="ir.actions.act_window">
+        <field name="name">My Tests</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee_training_participant</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('user_id','=',uid)]</field>
+    </record>
+
+    <menuitem
+        id="employee_training_participant_menu"
+        name="My Tests"
+        action="employee_training_participant_action"
+        groups="base.group_user"
+        parent="menu_employee_training_root"
+        sequence="20"
+    />
+</odoo>
