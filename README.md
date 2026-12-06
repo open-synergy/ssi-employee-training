@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_employee_training](ssi_employee_training/) | 14.0.1.0.1 |  | Record employee trainings with pre-test and post-test
+[ssi_employee_training](ssi_employee_training/) | 14.0.1.0.2 |  | Record employee trainings with pre-test and post-test
 [ssi_employee_training_operating_unit](ssi_employee_training_operating_unit/) | 14.0.1.0.1 |  | Record employee trainings per operating unit
 
 [//]: # (end addons)
