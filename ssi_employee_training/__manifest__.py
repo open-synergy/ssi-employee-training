@@ -4,7 +4,7 @@
 
 {
     "name": "Employee Training",
-    "version": "14.0.1.0.0",
+    "version": "14.0.1.0.1",
     "category": "Human Resource",
     "summary": "Record employee trainings with pre-test and post-test",
     "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",

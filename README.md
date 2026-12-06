@@ -17,7 +17,11 @@ Pencatatan pelatihan pegawai beserta pre-test dan post-test
 
 [//]: # (addons)
 
-This part will be replaced when running the oca-gen-addons-table script from OCA/maintainer-tools.
+Available addons
+----------------
+addon | version | maintainers | summary
+--- | --- | --- | ---
+[ssi_employee_training](ssi_employee_training/) | 14.0.1.0.1 |  | Record employee trainings with pre-test and post-test
 
 [//]: # (end addons)
 
