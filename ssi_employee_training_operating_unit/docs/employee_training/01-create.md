@@ -10,4 +10,5 @@ for users in the `operating_unit.group_multi_operating_unit` group:
 
 - **Operating Unit**: The operating unit that owns this training. Optional — not
   required to Save. Users in the group _Employee Training / Operating Unit_ only see the
-  trainings of their own operating units.
+  trainings of their own operating units, together with the participants, questions and
+  answers of those trainings.
